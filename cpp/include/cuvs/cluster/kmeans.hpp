@@ -3,7 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 #pragma once
+#include <cuvs/core/cuda_fp16.hpp>
 #include <cuvs/distance/distance.hpp>
+#include <cuvs/neighbors/cagra.hpp>
 #include <raft/core/device_mdspan.hpp>
 #include <raft/core/host_mdspan.hpp>
 #include <raft/core/logger.hpp>
@@ -31,6 +33,52 @@ struct base_params {
  * @defgroup kmeans_params k-means hyperparameters
  * @{
  */
+
+/** Optional e-means training parameters. Assignment uses the existing KMeans backends. */
+struct emeans_params {
+  /** Epoch budget, including fractional epochs. The final epoch is full when epochs >= 1. */
+  double epochs = 5;
+  /** Logical minibatch size, independent of assignment tiles and host transfer buffers.
+   * Zero selects the e-means dimension-dependent batch-size recipe.
+   */
+  int64_t batch_size = 0;
+  /** Initial EMA step in (0, 1]; zero selects the e-means recipe. Cosine decay ends at 10%. */
+  double alpha0 = 0;
+  /** Revival threshold relative to average EMA mass. -1 selects 0 for dimension <= 2,
+   * otherwise 0.1. Zero disables donor splitting, which otherwise runs every five updates.
+   */
+  double unused_threshold = -1;
+};
+
+/**
+ * CAGRA settings for the optional approximate nearest-centroid assignment of Lloyd's k-means (see
+ * `params::use_ann_for_assignment`): the build parameters of the CAGRA index over the centroids
+ * and the search parameters used to find each point's nearest centroid.
+ *
+ * The defaults differ from CAGRA's own: the graph is built with NN-descent
+ * (`graph_build_params` holds `nn_descent_params`, which is faster than IVF-PQ for the small
+ * centroid sets built here, and is not left to CAGRA's heuristic), and `search_params::itopk_size`
+ * is 32 (CAGRA's default is 64), which keeps the centroid quality while making the search faster.
+ *
+ * The following `index_params` fields are always overridden, since the feature relies on them:
+ * `metric` is set to L2Expanded, `attach_dataset_on_build` to true, and `graph_degree` and
+ * `intermediate_graph_degree` are clamped to `n_clusters - 1` (an NN-descent `graph_degree` is
+ * aligned with the clamped `intermediate_graph_degree`). ACE graph build params (`ace_params`) are
+ * not supported for the centroid index: they log a warning and brute force is used.
+ */
+struct ann_assignment_params {
+  /** CAGRA index (build) parameters of the centroid index. */
+  cuvs::neighbors::cagra::index_params index_params;
+  /** CAGRA search parameters used to find each point's nearest centroid. */
+  cuvs::neighbors::cagra::search_params search_params;
+
+  ann_assignment_params()
+  {
+    index_params.graph_build_params = cuvs::neighbors::cagra::graph_build_params::nn_descent_params(
+      index_params.intermediate_graph_degree);
+    search_params.itopk_size = 32;
+  }
+};
 
 /**
  * Simple object to specify hyper-parameters to the kmeans algorithm.
@@ -166,6 +214,50 @@ struct params : base_params {
    * count. This is ignored by device-data overloads.
    */
   int64_t device_buffer_samples = 0;
+
+  /** Opt in to single-GPU, unweighted e-means using the existing float/double APIs.
+   * Initialization and n_init are unchanged; epochs replaces max_iter/tol, and n_iter reports
+   * completed (possibly fractional) passes. Each epoch uses a fresh seeded permutation of all
+   * source rows. Centroids are frozen across each logical minibatch, regardless of transfer tiling.
+   * Final centroids are means of the last pass's assignments; final inertia is evaluated against
+   * those centroids, not the last-pass assignments. Combining this mode with ANN assignment is
+   * not supported. Default nullopt preserves Lloyd training.
+   */
+  std::optional<emeans_params> emeans = std::nullopt;
+
+  /**
+   * Use approximate nearest neighbor search (a CAGRA index built over the centroids) instead of
+   * brute force for the nearest-centroid assignment (E-step) of `fit` and `predict`.
+   *
+   * ANN assignment only pays off when `n_clusters` is very large: for small `n_clusters` it is
+   * slower than brute force. There is no automatic threshold, so benchmark on your own data and
+   * hardware.
+   *
+   * In `fit` the ANN index is rebuilt over the current centroids on EVERY Lloyd iteration (the
+   * centroids move each iteration, so the index is never reused), and each point is assigned its
+   * approximate nearest centroid (top-1) from that fresh index. The CAGRA build and search
+   * settings come from `ann_params` (defaults, see `ann_assignment_params`, are used when it is
+   * `std::nullopt`); a larger `itopk_size` is more accurate and slower.
+   *
+   * Only `float` data is supported; other data types log a warning and use brute force (Lloyd's
+   * k-means itself already requires the L2Expanded or L2SqrtExpanded metric). When `n_features` is
+   * not a multiple of 4 (CAGRA row alignment), the centroids are copied into a zero-padded buffer
+   * for each index build.
+   * Ignored by the multi-GPU `fit`. The reported inertia of `fit` is always computed exactly.
+   *
+   * Default: false.
+   */
+  bool use_ann_for_assignment = false;
+
+  /**
+   * CAGRA settings (index build and search parameters) for the ANN assignment. Only used when
+   * `use_ann_for_assignment` is true. When `std::nullopt`, a default-constructed
+   * `ann_assignment_params` is used (NN-descent graph build, `itopk_size = 32`).
+   *
+   * Held in a `std::optional`: the CAGRA params contain nested variants that are not worth
+   * constructing unless the feature is used.
+   */
+  std::optional<ann_assignment_params> ann_params = std::nullopt;
 };
 
 /**
@@ -238,11 +330,6 @@ struct balanced_params : base_params {
 };
 
 /**
- * @brief Type of k-means algorithm.
- */
-enum class kmeans_type { KMeans = 0, KMeansBalanced = 1 };
-
-/**
  * @}
  */
 
@@ -250,6 +337,40 @@ enum class kmeans_type { KMeans = 0, KMeansBalanced = 1 };
  * @defgroup kmeans k-means clustering APIs
  * @{
  */
+
+/**
+ * @brief Fit single-GPU KMeans or e-means to native FP16 device input.
+ *
+ * Centroids, sample weights, centroid accumulation, norms and inertia are FP32.
+ * Assignment uses AUTO with a reusable FP16 centroid shadow, refreshed after each
+ * centroid update. If native FP16 assignment is unavailable, bounded input chunks
+ * use the existing FP32 AUTO path. Final inertia uses the authoritative FP32 centroids.
+ * Array and Random initialization do not promote the full dataset; KMeans++ uses
+ * an initialization-only FP32 copy. ANN assignment and multi-GPU handles are unsupported.
+ * The e-means restrictions documented by params::emeans also apply.
+ */
+void fit(raft::resources const& handle,
+         const cuvs::cluster::kmeans::params& params,
+         raft::device_matrix_view<const half, int> X,
+         std::optional<raft::device_vector_view<const float, int>> sample_weight,
+         raft::device_matrix_view<float, int> centroids,
+         raft::host_scalar_view<float> inertia,
+         raft::host_scalar_view<int> n_iter);
+
+/** @brief Native FP16 single-GPU fit with int64 extents and FP32 centroid arithmetic.
+ * @see fit(raft::resources const&, const cuvs::cluster::kmeans::params&,
+ * raft::device_matrix_view<const half, int>,
+ * std::optional<raft::device_vector_view<const float, int>>,
+ * raft::device_matrix_view<float, int>, raft::host_scalar_view<float>,
+ * raft::host_scalar_view<int>)
+ */
+void fit(raft::resources const& handle,
+         const cuvs::cluster::kmeans::params& params,
+         raft::device_matrix_view<const half, int64_t> X,
+         std::optional<raft::device_vector_view<const float, int64_t>> sample_weight,
+         raft::device_matrix_view<float, int64_t> centroids,
+         raft::host_scalar_view<float> inertia,
+         raft::host_scalar_view<int64_t> n_iter);
 
 /**
  * @brief Find clusters with k-means algorithm using batched processing of host data.
@@ -1600,6 +1721,11 @@ void fit_predict(const raft::resources& handle,
 /**
  * @brief Transform X to a cluster-distance space.
  *
+ * Supports L2Expanded, L2SqrtExpanded, L2Unexpanded and L2SqrtUnexpanded through
+ * `params.metric`. The unexpanded metrics compute distances directly from
+ * coordinate differences, avoiding cancellation for points close to centroids.
+ * Input rows are processed in batches controlled by `params.batch_samples`.
+ *
  * @param[in]     handle        The raft handle.
  * @param[in]     params        Parameters for KMeans model.
  * @param[in]     X             Training instances to cluster. The data must
@@ -1608,7 +1734,7 @@ void fit_predict(const raft::resources& handle,
  * @param[in]     centroids     Cluster centroids. The data must be in row-major format.
  *                              [dim = n_clusters x n_features]
  * @param[out]    X_new         X transformed in the new space.
- *                              [dim = n_samples x n_features]
+ *                              [dim = n_samples x n_clusters]
  */
 void transform(raft::resources const& handle,
                const kmeans::params& params,
@@ -1619,6 +1745,11 @@ void transform(raft::resources const& handle,
 /**
  * @brief Transform X to a cluster-distance space.
  *
+ * Supports L2Expanded, L2SqrtExpanded, L2Unexpanded and L2SqrtUnexpanded through
+ * `params.metric`. The unexpanded metrics compute distances directly from
+ * coordinate differences, avoiding cancellation for points close to centroids.
+ * Input rows are processed in batches controlled by `params.batch_samples`.
+ *
  * @param[in]     handle        The raft handle.
  * @param[in]     params        Parameters for KMeans model.
  * @param[in]     X             Training instances to cluster. The data must
@@ -1627,7 +1758,7 @@ void transform(raft::resources const& handle,
  * @param[in]     centroids     Cluster centroids. The data must be in row-major format.
  *                              [dim = n_clusters x n_features]
  * @param[out]    X_new         X transformed in the new space.
- *                              [dim = n_samples x n_features]
+ *                              [dim = n_samples x n_clusters]
  */
 void transform(raft::resources const& handle,
                const kmeans::params& params,
