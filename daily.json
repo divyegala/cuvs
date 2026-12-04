@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "report_format_version": 2,
+  "repo": "NVIDIA/cuvs",
+  "report_day": "2026-12-04",
+  "window_utc": {
+    "start": "2026-12-03T16:00:00Z",
+    "end": "2026-12-04T16:00:00Z"
+  },
+  "prepared_at_utc": "2026-12-04T16:05:38.340775+00:00",
+  "branch": "main",
+  "failed_nightly_jobs": 24,
+  "main_post": "🏎️ *Vector Pit Crew — main — December 4 8 AM Pacific cutoff: red flag*\n\n🔴 *Nightly:* 0/1 green · 0 green days · 24 failed jobs · <https://github.com/NVIDIA/cuvs/actions/runs/47275565512|nightly evidence> · latest 2026-12-04: red · <https://github.com/NVIDIA/cuvs/actions/runs/47275565512|latest cycle>\n🟡 *Coverage:* 1 run(s) that started in this window remained unfinished at collection; later outcomes are excluded.\n⏱️ *Lap times:* No clean full-pass sample completed in this window, so there's no speed verdict.\n*Prior 7d clean full passes*\n```\nCI       n  Min(h)  P50(h)  P75(h) Max(h)\nNightly  4    2.90    2.97    3.16   3.61\nPR      10    0.75    1.50    1.90   4.99\n```\n\n🔧 *Pit stops*\n```\nPR commit cohort                     Retried / observed    Rate\nAll CI-observed PR commits                         1/15    6.7%\nPR commits from first rerun onward                  1/1  100.0%\n```\n_Second row includes each PR's first rerun commit._\n\n🏁 *Today's race plan*\n1. 🟥 *P0* — A shared GEMM overload mismatch blocks three build lanes in the latest nightly, with 24 failed executions and no verified recoveries. Inspect scann_soar.cuh:127 against the resolved RAFT GEMM signatures. Correct the incompatible arguments or dependency selection. Rebuild cpp-build, rocky8-clib-standalone-build, and wheel-build-libcuvs on Rocky Linux 8 with CUDA 12.9.2 and 13.4.3 on amd64 and arm64. <https://github.com/NVIDIA/cuvs/actions/runs/47275565512|Evidence>. *Finish line:* All 12 affected lane and matrix combinations pass on the corrected revision, and the latest nightly completes green.\n\n<https://raw.githubusercontent.com/divyegala/cuvs/068c471b0ead2a6d93d106ab4857e4ab0de59ac2/nightly-reset-c22680a4d87c5f081ad7af66d9c9899e0d82532e4bf7f7a65f0fa184d6bdd8e7.png|🪧 Green-streak reset meme>\n\n_Vector Pit Crew report ID: 2026-12-04_",
+  "watchlist_thread": "",
+  "report_id": "Vector Pit Crew report ID: 2026-12-04",
+  "meme": {
+    "schema_version": 1,
+    "branch": "main",
+    "cutoff_utc": "2026-12-04T16:00:00Z",
+    "incident_opened_at": "2026-12-04T05:47:04Z",
+    "inner_value": 0,
+    "previous_green_days": 4,
+    "outer_value": "4",
+    "alt_text": "main: days without red nightly CI. Current streak: 0. Previous green streak: 4 days.",
+    "image_url": "https://raw.githubusercontent.com/divyegala/cuvs/068c471b0ead2a6d93d106ab4857e4ab0de59ac2/nightly-reset-c22680a4d87c5f081ad7af66d9c9899e0d82532e4bf7f7a65f0fa184d6bdd8e7.png"
+  },
+  "aero": null,
+  "release_report": {
+    "branch": "release/26.12",
+    "window_utc": {
+      "start": "2026-12-03T16:00:00Z",
+      "end": "2026-12-04T16:00:00Z"
+    },
+    "failed_nightly_jobs": 7,
+    "main_post": "🏎️ *Vector Pit Crew — release/26.12 — December 4 8 AM Pacific cutoff: red flag*\n\n🔴 *Nightly:* 0/1 green · 0 green days · 7 failed jobs · <https://github.com/NVIDIA/cuvs/actions/runs/47281593210|nightly evidence> · latest 2026-12-04: red · <https://github.com/NVIDIA/cuvs/actions/runs/47281593210|latest cycle>\n⏱️ *Lap times:* No clean full-pass sample completed in this window, so there's no speed verdict.\n*Prior 7d clean full passes*\n```\nCI       n  Min(h)  P50(h)  P75(h) Max(h)\nNightly  3    2.88    3.42    3.47   3.53\n```\n\n🔧 *Pit stops*\n```\nPR commit cohort                     Retried / observed    Rate\nAll CI-observed PR commits                          0/1    0.0%\nPR commits from first rerun onward                  0/0     N/A\n```\n_Second row includes each PR's first rerun commit._\n\n🏁 *Today's race plan*\n1. 🟨 *P1* — Rocky Linux 8 L4 conda-cpp-tests shard 1/4 exhausted two hours with cause unknown. Locate the last active operation on CUDA 12.2.2 and Python 3.12. Capture step durations and investigate that operation before changing timeout limits. <https://github.com/NVIDIA/cuvs/actions/runs/47281593210/job/144868344707|Evidence>. *Finish line:* The timed-out operation is identified and shard 1/4 completes successfully on rerun.\n2. 🟨 *P1* — Rocky Linux 8 L4 conda-cpp-tests shard 2/4 exhausted two hours with cause unknown. Locate the last active operation on CUDA 12.2.2 and Python 3.12. Capture its timing and check whether it matches another lane's confirmed stall. <https://github.com/NVIDIA/cuvs/actions/runs/47281593210/job/144868346059|Evidence>. *Finish line:* The timed-out operation is identified and shard 2/4 completes successfully on rerun.\n3. 🟨 *P1* — Ubuntu 26.04 H100 conda-cpp-tests shard 2/4 exhausted two hours with cause unknown. Inspect the final active step on CUDA 13.4.3 and Python 3.13. Capture operation-level timing to locate the stall. <https://github.com/NVIDIA/cuvs/actions/runs/47281593210/job/144868345994|Evidence>. *Finish line:* The timed-out operation is identified and this matrix lane completes successfully on rerun.\n4. 🟨 *P1* — Rocky Linux 8 L4 conda-cpp-tests shard 3/4 exhausted two hours with cause unknown. Locate the last active operation on CUDA 12.2.2 and Python 3.12. Capture its timing and check whether it matches another lane's confirmed stall. <https://github.com/NVIDIA/cuvs/actions/runs/47281593210/job/144868340856|Evidence>. *Finish line:* The timed-out operation is identified and shard 3/4 completes successfully on rerun.\n5. 🟨 *P1* — Ubuntu 24.04 H100 conda-cpp-tests shard 3/4 exhausted two hours with cause unknown. Inspect the final active step on CUDA 12.9.2 and Python 3.14. Capture operation-level timing to locate the stall. <https://github.com/NVIDIA/cuvs/actions/runs/47281593210/job/144868340763|Evidence>. *Finish line:* The timed-out operation is identified and this matrix lane completes successfully on rerun.\n6. 🟨 *P1* — The Rocky Linux 8 ARM64 A100 lane reported an artifact-download connection reset and later timed out. Trace the cuvs_conda_cpp_libcuvs_aarch64_cu13 transfer and subsequent retries on CUDA 13.4.3 and Python 3.13. Determine where the remaining job time went and address the observed transfer failure. <https://github.com/NVIDIA/cuvs/actions/runs/47281593210/job/144868353637|Evidence>. *Finish line:* The artifact downloads completely, shard 4/4 passes on rerun, and the timeout timeline is explained.\n7. 🟨 *P1* — Rocky Linux 8 L4 conda-cpp-tests shard 4/4 exhausted two hours with cause unknown. Locate the last active operation on CUDA 12.2.2 and Python 3.12. Capture its timing and check whether it matches another lane's confirmed stall. <https://github.com/NVIDIA/cuvs/actions/runs/47281593210/job/144868353618|Evidence>. *Finish line:* The timed-out operation is identified and shard 4/4 completes successfully on rerun.\n\n<https://raw.githubusercontent.com/divyegala/cuvs/068c471b0ead2a6d93d106ab4857e4ab0de59ac2/nightly-reset-c22680a4d87c5f081ad7af66d9c9899e0d82532e4bf7f7a65f0fa184d6bdd8e7.png|🪧 Green-streak reset meme>\n\n_Vector Pit Crew report ID: release/26.12:2026-12-04_",
+    "watchlist_thread": "",
+    "report_id": "Vector Pit Crew report ID: release/26.12:2026-12-04",
+    "meme": {
+      "schema_version": 1,
+      "branch": "release/26.12",
+      "cutoff_utc": "2026-12-04T16:00:00Z",
+      "incident_opened_at": "2026-12-04T08:29:56Z",
+      "inner_value": 0,
+      "previous_green_days": 4,
+      "outer_value": "4",
+      "alt_text": "release/26.12: days without red nightly CI. Current streak: 0. Previous green streak: 4 days.",
+      "image_url": "https://raw.githubusercontent.com/divyegala/cuvs/068c471b0ead2a6d93d106ab4857e4ab0de59ac2/nightly-reset-c22680a4d87c5f081ad7af66d9c9899e0d82532e4bf7f7a65f0fa184d6bdd8e7.png"
+    },
+    "aero": null,
+    "slack_blocks": [
+      {
+        "type": "section",
+        "text": {
+          "type": "mrkdwn",
+          "text": "🏎️ *Vector Pit Crew — release/26.12 — December 4 8 AM Pacific cutoff: red flag*\n\n🔴 *Nightly:* 0/1 green · 0 green days · 7 failed jobs · <https://github.com/NVIDIA/cuvs/actions/runs/47281593210|nightly evidence> · latest 2026-12-04: red · <https://github.com/NVIDIA/cuvs/actions/runs/47281593210|latest cycle>\n⏱️ *Lap times:* No clean full-pass sample completed in this window, so there's no speed verdict.\n*Prior 7d clean full passes*\n```\nCI       n  Min(h)  P50(h)  P75(h) Max(h)\nNightly  3    2.88    3.42    3.47   3.53\n```\n\n🔧 *Pit stops*\n```\nPR commit cohort                     Retried / observed    Rate\nAll CI-observed PR commits                          0/1    0.0%\nPR commits from first rerun onward                  0/0     N/A\n```\n_Second row includes each PR's first rerun commit._\n\n🏁 *Today's race plan*\n1. 🟨 *P1* — Rocky Linux 8 L4 conda-cpp-tests shard 1/4 exhausted two hours with cause unknown. Locate the last active operation on CUDA 12.2.2 and Python 3.12. Capture step durations and investigate that operation before changing timeout limits. <https://github.com/NVIDIA/cuvs/actions/runs/47281593210/job/144868344707|Evidence>. *Finish line:* The timed-out operation is identified and shard 1/4 completes successfully on rerun.\n2. 🟨 *P1* — Rocky Linux 8 L4 conda-cpp-tests shard 2/4 exhausted two hours with cause unknown. Locate the last active operation on CUDA 12.2.2 and Python 3.12. Capture its timing and check whether it matches another lane's confirmed stall. <https://github.com/NVIDIA/cuvs/actions/runs/47281593210/job/144868346059|Evidence>. *Finish line:* The timed-out operation is identified and shard 2/4 completes successfully on rerun.\n3. 🟨 *P1* — Ubuntu 26.04 H100 conda-cpp-tests shard 2/4 exhausted two hours with cause unknown. Inspect the final active step on CUDA 13.4.3 and Python 3.13. Capture operation-level timing to locate the stall. <https://github.com/NVIDIA/cuvs/actions/runs/47281593210/job/144868345994|Evidence>. *Finish line:* The timed-out operation is identified and this matrix lane completes successfully on rerun.\n4. 🟨 *P1* — Rocky Linux 8 L4 conda-cpp-tests shard 3/4 exhausted two hours with cause unknown. Locate the last active operation on CUDA 12.2.2 and Python 3.12. Capture its timing and check whether it matches another lane's confirmed stall. <https://github.com/NVIDIA/cuvs/actions/runs/47281593210/job/144868340856|Evidence>. *Finish line:* The timed-out operation is identified and shard 3/4 completes successfully on rerun.\n"
+        }
+      },
+      {
+        "type": "section",
+        "text": {
+          "type": "mrkdwn",
+          "text": "5. 🟨 *P1* — Ubuntu 24.04 H100 conda-cpp-tests shard 3/4 exhausted two hours with cause unknown. Inspect the final active step on CUDA 12.9.2 and Python 3.14. Capture operation-level timing to locate the stall. <https://github.com/NVIDIA/cuvs/actions/runs/47281593210/job/144868340763|Evidence>. *Finish line:* The timed-out operation is identified and this matrix lane completes successfully on rerun.\n6. 🟨 *P1* — The Rocky Linux 8 ARM64 A100 lane reported an artifact-download connection reset and later timed out. Trace the cuvs_conda_cpp_libcuvs_aarch64_cu13 transfer and subsequent retries on CUDA 13.4.3 and Python 3.13. Determine where the remaining job time went and address the observed transfer failure. <https://github.com/NVIDIA/cuvs/actions/runs/47281593210/job/144868353637|Evidence>. *Finish line:* The artifact downloads completely, shard 4/4 passes on rerun, and the timeout timeline is explained.\n7. 🟨 *P1* — Rocky Linux 8 L4 conda-cpp-tests shard 4/4 exhausted two hours with cause unknown. Locate the last active operation on CUDA 12.2.2 and Python 3.12. Capture its timing and check whether it matches another lane's confirmed stall. <https://github.com/NVIDIA/cuvs/actions/runs/47281593210/job/144868353618|Evidence>. *Finish line:* The timed-out operation is identified and shard 4/4 completes successfully on rerun.\n\n<https://raw.githubusercontent.com/divyegala/cuvs/068c471b0ead2a6d93d106ab4857e4ab0de59ac2/nightly-reset-c22680a4d87c5f081ad7af66d9c9899e0d82532e4bf7f7a65f0fa184d6bdd8e7.png|🪧 Green-streak reset meme>\n\n_Vector Pit Crew report ID: release/26.12:2026-12-04_"
+        }
+      },
+      {
+        "type": "image",
+        "image_url": "https://raw.githubusercontent.com/divyegala/cuvs/068c471b0ead2a6d93d106ab4857e4ab0de59ac2/nightly-reset-c22680a4d87c5f081ad7af66d9c9899e0d82532e4bf7f7a65f0fa184d6bdd8e7.png",
+        "alt_text": "release/26.12: days without red nightly CI. Current streak: 0. Previous green streak: 4 days.",
+        "title": {
+          "type": "plain_text",
+          "text": "release/26.12 — green streak reset"
+        }
+      }
+    ],
+    "slack_text": "🏎️ *Vector Pit Crew — release/26.12 — December 4 8 AM Pacific cutoff: red flag*\nFull CI report in the message blocks.\nVector Pit Crew report ID: release/26.12:2026-12-04"
+  },
+  "aero_reports": [],
+  "slack_blocks": [
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "🏎️ *Vector Pit Crew — main — December 4 8 AM Pacific cutoff: red flag*\n\n🔴 *Nightly:* 0/1 green · 0 green days · 24 failed jobs · <https://github.com/NVIDIA/cuvs/actions/runs/47275565512|nightly evidence> · latest 2026-12-04: red · <https://github.com/NVIDIA/cuvs/actions/runs/47275565512|latest cycle>\n🟡 *Coverage:* 1 run(s) that started in this window remained unfinished at collection; later outcomes are excluded.\n⏱️ *Lap times:* No clean full-pass sample completed in this window, so there's no speed verdict.\n*Prior 7d clean full passes*\n```\nCI       n  Min(h)  P50(h)  P75(h) Max(h)\nNightly  4    2.90    2.97    3.16   3.61\nPR      10    0.75    1.50    1.90   4.99\n```\n\n🔧 *Pit stops*\n```\nPR commit cohort                     Retried / observed    Rate\nAll CI-observed PR commits                         1/15    6.7%\nPR commits from first rerun onward                  1/1  100.0%\n```\n_Second row includes each PR's first rerun commit._\n\n🏁 *Today's race plan*\n1. 🟥 *P0* — A shared GEMM overload mismatch blocks three build lanes in the latest nightly, with 24 failed executions and no verified recoveries. Inspect scann_soar.cuh:127 against the resolved RAFT GEMM signatures. Correct the incompatible arguments or dependency selection. Rebuild cpp-build, rocky8-clib-standalone-build, and wheel-build-libcuvs on Rocky Linux 8 with CUDA 12.9.2 and 13.4.3 on amd64 and arm64. <https://github.com/NVIDIA/cuvs/actions/runs/47275565512|Evidence>. *Finish line:* All 12 affected lane and matrix combinations pass on the corrected revision, and the latest nightly completes green.\n\n<https://raw.githubusercontent.com/divyegala/cuvs/068c471b0ead2a6d93d106ab4857e4ab0de59ac2/nightly-reset-c22680a4d87c5f081ad7af66d9c9899e0d82532e4bf7f7a65f0fa184d6bdd8e7.png|🪧 Green-streak reset meme>\n\n_Vector Pit Crew report ID: 2026-12-04_"
+      }
+    },
+    {
+      "type": "image",
+      "image_url": "https://raw.githubusercontent.com/divyegala/cuvs/068c471b0ead2a6d93d106ab4857e4ab0de59ac2/nightly-reset-c22680a4d87c5f081ad7af66d9c9899e0d82532e4bf7f7a65f0fa184d6bdd8e7.png",
+      "alt_text": "main: days without red nightly CI. Current streak: 0. Previous green streak: 4 days.",
+      "title": {
+        "type": "plain_text",
+        "text": "main — green streak reset"
+      }
+    }
+  ],
+  "slack_text": "🏎️ *Vector Pit Crew — main — December 4 8 AM Pacific cutoff: red flag*\nFull CI report in the message blocks.\nVector Pit Crew report ID: 2026-12-04"
+}
