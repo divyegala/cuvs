@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "report_format_version": 2,
+  "repo": "NVIDIA/cuvs",
+  "report_day": "2026-12-11",
+  "window_utc": {
+    "start": "2026-12-10T16:00:00Z",
+    "end": "2026-12-11T16:00:00Z"
+  },
+  "prepared_at_utc": "2026-12-11T16:06:34.746472+00:00",
+  "branch": "main",
+  "failed_nightly_jobs": 24,
+  "main_post": "🏎️ *Vector Pit Crew — main — December 11 8 AM Pacific cutoff: red flag*\n\n🔴 *Nightly:* 0/1 green · 0 green days · 24 failed jobs · <https://github.com/NVIDIA/cuvs/actions/runs/48724039437|nightly evidence> · latest 2026-12-11: red · <https://github.com/NVIDIA/cuvs/actions/runs/48724039437|latest cycle>\n⏱️ *Lap times:* No clean full-pass nightly sample completed in this window.\n*Clean full passes*\n```\nCI      Period     n  Min(h)  P50(h)  P75(h) Max(h)\nNightly Prior 7d   5    2.56    4.96    5.49   6.10\nPR      Current    4    0.77    0.92    1.05   1.24\nPR      Prior 7d  14    0.46    1.07    1.44   1.57\n```\n\n🔧 *Pit stops*\n```\nPR commit cohort                     Retried / observed    Rate\nAll CI-observed PR commits                         4/26   15.4%\nPR commits from first rerun onward                  4/6   66.7%\n```\n_Second row includes each PR's first rerun commit._\n\n🏁 *Today's race plan*\n1. 🟥 *P0* — The latest nightly is red after 24 build failures sharing an unresolved RMM type, with zero verified recoveries. Trace rmm::device_async_resource_ref availability at ivf_common.cuh:26. Compare resolved RMM versions and include visibility across standalone, wheel, and cpp-build on Rocky Linux 8, CUDA 12.9.2/13.4.3, amd64/arm64. Correct the dependency or header usage once the mismatch is established. <https://github.com/NVIDIA/cuvs/actions/runs/48724039437|Evidence>. *Finish line:* All affected build lanes pass on a verified rerun, and the nightly cycle reaches green.\n2. 🔧 *P2* — PR retries affected 4/26 observed commits (15.4%) and 4/6 commits from each PR's first rerun onward (66.7%). Audit aggregate rerun patterns for workflow-wide causes across PRs. Use the cohort rates as a CI-stabilization proxy; require evidence across independent diffs before changing shared CI. <https://github.com/NVIDIA/cuvs/actions/workflows/pr.yaml?query=branch%3Amain|Evidence>. *Finish line:* Identify a recurring workflow-wide cause with supporting evidence, or document that the aggregate retries have no demonstrated shared cause.\n\n<https://raw.githubusercontent.com/divyegala/cuvs/2206f7213f14ffa0772ab732be3a8771c90b09e4/nightly-reset-5ca5ec85e95224da245ff9bbb7fac6b3abc59075e5b04d07d7f8bc3a547b7600.png|🪧 Green-streak reset meme>\n\n_Vector Pit Crew report ID: 2026-12-11_",
+  "watchlist_thread": "",
+  "report_id": "Vector Pit Crew report ID: 2026-12-11",
+  "meme": {
+    "schema_version": 1,
+    "branch": "main",
+    "cutoff_utc": "2026-12-11T16:00:00Z",
+    "incident_opened_at": "2026-12-11T05:57:11Z",
+    "inner_value": 0,
+    "previous_green_days": 2,
+    "outer_value": "2",
+    "alt_text": "main: days without red nightly CI. Current streak: 0. Previous green streak: 2 days.",
+    "image_url": "https://raw.githubusercontent.com/divyegala/cuvs/2206f7213f14ffa0772ab732be3a8771c90b09e4/nightly-reset-5ca5ec85e95224da245ff9bbb7fac6b3abc59075e5b04d07d7f8bc3a547b7600.png"
+  },
+  "aero": null,
+  "release_report": null,
+  "aero_reports": [],
+  "slack_blocks": [
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "🏎️ *Vector Pit Crew — main — December 11 8 AM Pacific cutoff: red flag*\n\n🔴 *Nightly:* 0/1 green · 0 green days · 24 failed jobs · <https://github.com/NVIDIA/cuvs/actions/runs/48724039437|nightly evidence> · latest 2026-12-11: red · <https://github.com/NVIDIA/cuvs/actions/runs/48724039437|latest cycle>\n⏱️ *Lap times:* No clean full-pass nightly sample completed in this window.\n*Clean full passes*\n```\nCI      Period     n  Min(h)  P50(h)  P75(h) Max(h)\nNightly Prior 7d   5    2.56    4.96    5.49   6.10\nPR      Current    4    0.77    0.92    1.05   1.24\nPR      Prior 7d  14    0.46    1.07    1.44   1.57\n```\n\n🔧 *Pit stops*\n```\nPR commit cohort                     Retried / observed    Rate\nAll CI-observed PR commits                         4/26   15.4%\nPR commits from first rerun onward                  4/6   66.7%\n```\n_Second row includes each PR's first rerun commit._\n\n🏁 *Today's race plan*\n1. 🟥 *P0* — The latest nightly is red after 24 build failures sharing an unresolved RMM type, with zero verified recoveries. Trace rmm::device_async_resource_ref availability at ivf_common.cuh:26. Compare resolved RMM versions and include visibility across standalone, wheel, and cpp-build on Rocky Linux 8, CUDA 12.9.2/13.4.3, amd64/arm64. Correct the dependency or header usage once the mismatch is established. <https://github.com/NVIDIA/cuvs/actions/runs/48724039437|Evidence>. *Finish line:* All affected build lanes pass on a verified rerun, and the nightly cycle reaches green.\n2. 🔧 *P2* — PR retries affected 4/26 observed commits (15.4%) and 4/6 commits from each PR's first rerun onward (66.7%). Audit aggregate rerun patterns for workflow-wide causes across PRs. Use the cohort rates as a CI-stabilization proxy; require evidence across independent diffs before changing shared CI. <https://github.com/NVIDIA/cuvs/actions/workflows/pr.yaml?query=branch%3Amain|Evidence>. *Finish line:* Identify a recurring workflow-wide cause with supporting evidence, or document that the aggregate retries have no demonstrated shared cause.\n\n<https://raw.githubusercontent.com/divyegala/cuvs/2206f7213f14ffa0772ab732be3a8771c90b09e4/nightly-reset-5ca5ec85e95224da245ff9bbb7fac6b3abc59075e5b04d07d7f8bc3a547b7600.png|🪧 Green-streak reset meme>\n\n_Vector Pit Crew report ID: 2026-12-11_"
+      }
+    },
+    {
+      "type": "image",
+      "image_url": "https://raw.githubusercontent.com/divyegala/cuvs/2206f7213f14ffa0772ab732be3a8771c90b09e4/nightly-reset-5ca5ec85e95224da245ff9bbb7fac6b3abc59075e5b04d07d7f8bc3a547b7600.png",
+      "alt_text": "main: days without red nightly CI. Current streak: 0. Previous green streak: 2 days.",
+      "title": {
+        "type": "plain_text",
+        "text": "main — green streak reset"
+      }
+    }
+  ],
+  "slack_text": "🏎️ *Vector Pit Crew — main — December 11 8 AM Pacific cutoff: red flag*\nFull CI report in the message blocks.\nVector Pit Crew report ID: 2026-12-11"
+}
