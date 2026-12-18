@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "report_format_version": 2,
+  "repo": "NVIDIA/cuvs",
+  "report_day": "2026-12-18",
+  "window_utc": {
+    "start": "2026-12-17T16:00:00Z",
+    "end": "2026-12-18T16:00:00Z"
+  },
+  "prepared_at_utc": "2026-12-18T16:01:39.535791+00:00",
+  "branch": "main",
+  "failed_nightly_jobs": 1,
+  "main_post": "🏎️ *Vector Pit Crew — main — December 18 8 AM Pacific cutoff: red flag*\n\n🔴 *Nightly:* 0/1 green · 0 green days · 1 failed job · <https://github.com/NVIDIA/cuvs/actions/runs/50241609624|nightly evidence> · latest 2026-12-18: red · <https://github.com/NVIDIA/cuvs/actions/runs/50241609624|latest cycle>\n🟡 *Coverage:* 2 run(s) that started in this window remained unfinished at collection; later outcomes are excluded.\n⏱️ *Lap times:* No clean full-pass nightly sample completed in this window.\n*Clean full passes*\n```\nCI      Period     n  Min(h)  P50(h)  P75(h) Max(h)\nNightly Prior 7d   2    1.24    1.63    1.82   2.01\nPR      Current    6    0.91    1.43    1.69   2.08\nPR      Prior 7d  26    0.77    1.07    1.30   2.45\n```\n\n🔧 *Pit stops*\n```\nPR commit cohort                     Retried / observed    Rate\nAll CI-observed PR commits                         0/17    0.0%\nPR commits from first rerun onward                  0/2    0.0%\n```\n_Second row includes each PR's first rerun commit._\n\n🏁 *Today's race plan*\n1. 🟨 *P1* — KmeansSuperKMeans.FitAndPredict remains failed in the latest nightly’s GH200 ARM64 lane. Inspect the assertion preceding the CLUSTER_TEST failure. Reproduce with CUDA 13.0.3 on Ubuntu 24.04 GH200 ARM64 and investigate the cause. <https://github.com/NVIDIA/cuvs/actions/runs/50241609624/job/154955381082|Evidence>. *Finish line:* Document the cause and verify a passing rerun of the affected lane.\n2. 🔧 *P2* — Aggregate PR clean-pass P50 rose 33.9%, from 1.07 h to 1.43 h; P75 rose from 1.30 h to 1.69 h. Compare stage durations across the six current and 26 prior clean passes. Check for a shared slowdown across commits before proposing a workflow change. <https://github.com/NVIDIA/cuvs/actions/workflows/pr.yaml?query=branch%3Amain|Evidence>. *Finish line:* Quantify the stage contributions and establish whether the pace shift is workflow-wide or cohort-specific.\n\n<https://raw.githubusercontent.com/divyegala/cuvs/6d5a7f2792a6419b12c1a2c5b6eca801ae438bd4/nightly-reset-988169cc1d1648b77c78b95b128090097fc90bfc34aa0c91171eeb147be3f579.png|🪧 Green-streak reset meme> · previous streak unknown\n\n_Vector Pit Crew report ID: 2026-12-18_",
+  "watchlist_thread": "",
+  "report_id": "Vector Pit Crew report ID: 2026-12-18",
+  "meme": {
+    "schema_version": 1,
+    "branch": "main",
+    "cutoff_utc": "2026-12-18T16:00:00Z",
+    "incident_opened_at": "2026-12-16T06:41:06Z",
+    "inner_value": 0,
+    "previous_green_days": null,
+    "outer_value": "?",
+    "alt_text": "main: days without red nightly CI. Current streak: 0. Previous green streak: ? days (unknown).",
+    "image_url": "https://raw.githubusercontent.com/divyegala/cuvs/6d5a7f2792a6419b12c1a2c5b6eca801ae438bd4/nightly-reset-988169cc1d1648b77c78b95b128090097fc90bfc34aa0c91171eeb147be3f579.png"
+  },
+  "aero": null,
+  "release_report": null,
+  "aero_reports": [],
+  "slack_blocks": [
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "🏎️ *Vector Pit Crew — main — December 18 8 AM Pacific cutoff: red flag*\n\n🔴 *Nightly:* 0/1 green · 0 green days · 1 failed job · <https://github.com/NVIDIA/cuvs/actions/runs/50241609624|nightly evidence> · latest 2026-12-18: red · <https://github.com/NVIDIA/cuvs/actions/runs/50241609624|latest cycle>\n🟡 *Coverage:* 2 run(s) that started in this window remained unfinished at collection; later outcomes are excluded.\n⏱️ *Lap times:* No clean full-pass nightly sample completed in this window.\n*Clean full passes*\n```\nCI      Period     n  Min(h)  P50(h)  P75(h) Max(h)\nNightly Prior 7d   2    1.24    1.63    1.82   2.01\nPR      Current    6    0.91    1.43    1.69   2.08\nPR      Prior 7d  26    0.77    1.07    1.30   2.45\n```\n\n🔧 *Pit stops*\n```\nPR commit cohort                     Retried / observed    Rate\nAll CI-observed PR commits                         0/17    0.0%\nPR commits from first rerun onward                  0/2    0.0%\n```\n_Second row includes each PR's first rerun commit._\n\n🏁 *Today's race plan*\n1. 🟨 *P1* — KmeansSuperKMeans.FitAndPredict remains failed in the latest nightly’s GH200 ARM64 lane. Inspect the assertion preceding the CLUSTER_TEST failure. Reproduce with CUDA 13.0.3 on Ubuntu 24.04 GH200 ARM64 and investigate the cause. <https://github.com/NVIDIA/cuvs/actions/runs/50241609624/job/154955381082|Evidence>. *Finish line:* Document the cause and verify a passing rerun of the affected lane.\n2. 🔧 *P2* — Aggregate PR clean-pass P50 rose 33.9%, from 1.07 h to 1.43 h; P75 rose from 1.30 h to 1.69 h. Compare stage durations across the six current and 26 prior clean passes. Check for a shared slowdown across commits before proposing a workflow change. <https://github.com/NVIDIA/cuvs/actions/workflows/pr.yaml?query=branch%3Amain|Evidence>. *Finish line:* Quantify the stage contributions and establish whether the pace shift is workflow-wide or cohort-specific.\n\n<https://raw.githubusercontent.com/divyegala/cuvs/6d5a7f2792a6419b12c1a2c5b6eca801ae438bd4/nightly-reset-988169cc1d1648b77c78b95b128090097fc90bfc34aa0c91171eeb147be3f579.png|🪧 Green-streak reset meme> · previous streak unknown\n\n_Vector Pit Crew report ID: 2026-12-18_"
+      }
+    },
+    {
+      "type": "image",
+      "image_url": "https://raw.githubusercontent.com/divyegala/cuvs/6d5a7f2792a6419b12c1a2c5b6eca801ae438bd4/nightly-reset-988169cc1d1648b77c78b95b128090097fc90bfc34aa0c91171eeb147be3f579.png",
+      "alt_text": "main: days without red nightly CI. Current streak: 0. Previous green streak: ? days (unknown).",
+      "title": {
+        "type": "plain_text",
+        "text": "main — green streak reset"
+      }
+    }
+  ],
+  "slack_text": "🏎️ *Vector Pit Crew — main — December 18 8 AM Pacific cutoff: red flag*\nFull CI report in the message blocks.\nVector Pit Crew report ID: 2026-12-18"
+}
