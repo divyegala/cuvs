@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "report_format_version": 2,
+  "repo": "NVIDIA/cuvs",
+  "report_day": "2026-12-25",
+  "window_utc": {
+    "start": "2026-12-24T16:00:00Z",
+    "end": "2026-12-25T16:00:00Z"
+  },
+  "prepared_at_utc": "2026-12-25T16:05:00.621946+00:00",
+  "branch": "main",
+  "failed_nightly_jobs": 2,
+  "main_post": "🏎️ *Vector Pit Crew — main — December 25 8 AM Pacific cutoff: red flag*\n\n🔴 *Nightly:* 0/1 green · 0 green days · 2 failed jobs · <https://github.com/NVIDIA/cuvs/actions/runs/51738193100|nightly evidence> · latest 2026-12-25: red · <https://github.com/NVIDIA/cuvs/actions/runs/51738193100|latest cycle>\n⏱️ *Lap times:* No clean full-pass nightly sample completed in this window.\n*Clean full passes*\n```\nCI      Period     n  Min(h)  P50(h)  P75(h) Max(h)\nPR      Current   12    0.82    1.14    1.19   1.40\nPR      Prior 7d  25    0.42    0.94    1.28   2.37\n```\n\n🔧 *Pit stops*\n```\nPR commit cohort                     Retried / observed    Rate\nAll CI-observed PR commits                         5/26   19.2%\nPR commits from first rerun onward                  5/5  100.0%\n```\n_Second row includes each PR's first rerun commit._\n\n🏁 *Today's race plan*\n1. 🟨 *P1* — The latest nightly remains red with an unrecovered GH200 K-means test failure. Inspect the CLUSTER_TEST assertion output and reproduce KmeansSuperKMeans.FitAndPredict on CUDA 13.0.3, Python 3.12, arm64 Ubuntu 24.04 GH200. <https://github.com/NVIDIA/cuvs/actions/runs/51738193100/job/159942825298|Evidence>. *Finish line:* Record the failing assertion and verify the affected lane passes after the cause is addressed.\n2. 🟨 *P1* — The L4 Lucene lane has a distinct unrecovered serialization/search assertion failure. Retrieve the Surefire failure details for TestCagraToHnswSerializationAndSearch and reproduce on CUDA 12.9.2, Python 3.12, arm64 Rocky Linux 8 L4. <https://github.com/NVIDIA/cuvs/actions/runs/51738193100/job/159942811556|Evidence>. *Finish line:* Explain the assertion mismatch and verify the affected lane passes after the cause is addressed.\n3. 🔧 *P2* — Clean PR P50 increased 21.0%, while P75 decreased 7.1%; nightly timing has no clean samples. Compare workflow stage timings across the 12 current and 25 prior clean PR passes. Current P50/P75 are 4110/4278 seconds; prior values are 3396/4603 seconds. Check for a shared stage shift before proposing changes. <https://github.com/NVIDIA/cuvs/actions/workflows/pr.yaml?query=branch%3Amain|Evidence>. *Finish line:* Quantify stage contributions to the median increase and establish whether a workflow-wide slowdown exists.\n4. 🔧 *P2* — Retries affected 5 of 26 observed PR commits, including 5 of 5 commits in the cohort from first rerun onward. Audit aggregate retry patterns for shared workflow operations across commits. Treat the second cohort as a stabilization proxy; establish a common cause before changing retry behavior. <https://github.com/NVIDIA/cuvs/actions/workflows/pr.yaml?query=branch%3Amain|Evidence>. *Finish line:* Account for all five retried commits and document whether a recurring workflow-wide operation explains the retries.\n\n<https://raw.githubusercontent.com/divyegala/cuvs/6d5a7f2792a6419b12c1a2c5b6eca801ae438bd4/nightly-reset-988169cc1d1648b77c78b95b128090097fc90bfc34aa0c91171eeb147be3f579.png|🪧 Green-streak reset meme> · previous streak unknown\n\n_Vector Pit Crew report ID: 2026-12-25_",
+  "watchlist_thread": "",
+  "report_id": "Vector Pit Crew report ID: 2026-12-25",
+  "meme": {
+    "schema_version": 1,
+    "branch": "main",
+    "cutoff_utc": "2026-12-25T16:00:00Z",
+    "incident_opened_at": "2026-12-16T06:41:06Z",
+    "inner_value": 0,
+    "previous_green_days": null,
+    "outer_value": "?",
+    "alt_text": "main: days without red nightly CI. Current streak: 0. Previous green streak: ? days (unknown).",
+    "image_url": "https://raw.githubusercontent.com/divyegala/cuvs/6d5a7f2792a6419b12c1a2c5b6eca801ae438bd4/nightly-reset-988169cc1d1648b77c78b95b128090097fc90bfc34aa0c91171eeb147be3f579.png"
+  },
+  "aero": null,
+  "release_report": null,
+  "aero_reports": [],
+  "slack_blocks": [
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "🏎️ *Vector Pit Crew — main — December 25 8 AM Pacific cutoff: red flag*\n\n🔴 *Nightly:* 0/1 green · 0 green days · 2 failed jobs · <https://github.com/NVIDIA/cuvs/actions/runs/51738193100|nightly evidence> · latest 2026-12-25: red · <https://github.com/NVIDIA/cuvs/actions/runs/51738193100|latest cycle>\n⏱️ *Lap times:* No clean full-pass nightly sample completed in this window.\n*Clean full passes*\n```\nCI      Period     n  Min(h)  P50(h)  P75(h) Max(h)\nPR      Current   12    0.82    1.14    1.19   1.40\nPR      Prior 7d  25    0.42    0.94    1.28   2.37\n```\n\n🔧 *Pit stops*\n```\nPR commit cohort                     Retried / observed    Rate\nAll CI-observed PR commits                         5/26   19.2%\nPR commits from first rerun onward                  5/5  100.0%\n```\n_Second row includes each PR's first rerun commit._\n\n🏁 *Today's race plan*\n1. 🟨 *P1* — The latest nightly remains red with an unrecovered GH200 K-means test failure. Inspect the CLUSTER_TEST assertion output and reproduce KmeansSuperKMeans.FitAndPredict on CUDA 13.0.3, Python 3.12, arm64 Ubuntu 24.04 GH200. <https://github.com/NVIDIA/cuvs/actions/runs/51738193100/job/159942825298|Evidence>. *Finish line:* Record the failing assertion and verify the affected lane passes after the cause is addressed.\n2. 🟨 *P1* — The L4 Lucene lane has a distinct unrecovered serialization/search assertion failure. Retrieve the Surefire failure details for TestCagraToHnswSerializationAndSearch and reproduce on CUDA 12.9.2, Python 3.12, arm64 Rocky Linux 8 L4. <https://github.com/NVIDIA/cuvs/actions/runs/51738193100/job/159942811556|Evidence>. *Finish line:* Explain the assertion mismatch and verify the affected lane passes after the cause is addressed.\n3. 🔧 *P2* — Clean PR P50 increased 21.0%, while P75 decreased 7.1%; nightly timing has no clean samples. Compare workflow stage timings across the 12 current and 25 prior clean PR passes. Current P50/P75 are 4110/4278 seconds; prior values are 3396/4603 seconds. Check for a shared stage shift before proposing changes. <https://github.com/NVIDIA/cuvs/actions/workflows/pr.yaml?query=branch%3Amain|Evidence>. *Finish line:* Quantify stage contributions to the median increase and establish whether a workflow-wide slowdown exists.\n4. 🔧 *P2* — Retries affected 5 of 26 observed PR commits, including 5 of 5 commits in the cohort from first rerun onward. Audit aggregate retry patterns for shared workflow operations across commits. Treat the second cohort as a stabilization proxy; establish a common cause before changing retry behavior. <https://github.com/NVIDIA/cuvs/actions/workflows/pr.yaml?query=branch%3Amain|Evidence>. *Finish line:* Account for all five retried commits and document whether a recurring workflow-wide operation explains the retries.\n\n"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "<https://raw.githubusercontent.com/divyegala/cuvs/6d5a7f2792a6419b12c1a2c5b6eca801ae438bd4/nightly-reset-988169cc1d1648b77c78b95b128090097fc90bfc34aa0c91171eeb147be3f579.png|🪧 Green-streak reset meme> · previous streak unknown\n\n_Vector Pit Crew report ID: 2026-12-25_"
+      }
+    },
+    {
+      "type": "image",
+      "image_url": "https://raw.githubusercontent.com/divyegala/cuvs/6d5a7f2792a6419b12c1a2c5b6eca801ae438bd4/nightly-reset-988169cc1d1648b77c78b95b128090097fc90bfc34aa0c91171eeb147be3f579.png",
+      "alt_text": "main: days without red nightly CI. Current streak: 0. Previous green streak: ? days (unknown).",
+      "title": {
+        "type": "plain_text",
+        "text": "main — green streak reset"
+      }
+    }
+  ],
+  "slack_text": "🏎️ *Vector Pit Crew — main — December 25 8 AM Pacific cutoff: red flag*\nFull CI report in the message blocks.\nVector Pit Crew report ID: 2026-12-25"
+}
