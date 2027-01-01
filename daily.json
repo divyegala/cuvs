@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "report_format_version": 2,
+  "repo": "NVIDIA/cuvs",
+  "report_day": "2027-01-01",
+  "window_utc": {
+    "start": "2026-12-31T16:00:00Z",
+    "end": "2027-01-01T16:00:00Z"
+  },
+  "prepared_at_utc": "2027-01-01T16:01:05.117807+00:00",
+  "branch": "main",
+  "failed_nightly_jobs": 14,
+  "main_post": "🏎️ *Vector Pit Crew — main — January 1 8 AM Pacific cutoff: red flag*\n\n🔴 *Nightly:* 0/1 green · 0 green days · 14 failed jobs · <https://github.com/NVIDIA/cuvs/actions/runs/53105732813|nightly evidence> · latest 2027-01-01: red · <https://github.com/NVIDIA/cuvs/actions/runs/53105732813|latest cycle>\n⏱️ *Lap times:* No clean full-pass sample completed in this window, so there's no speed verdict.\n*Prior 7d clean full passes*\n```\nCI       n  Min(h)  P50(h)  P75(h) Max(h)\nPR      21    0.70    1.07    1.18   2.26\n```\n\n🔧 *Pit stops*\n```\nPR commit cohort                     Retried / observed    Rate\nAll CI-observed PR commits                          0/0     N/A\nPR commits from first rerun onward                  0/0     N/A\n```\n_Second row includes each PR's first rerun commit._\n\n🏁 *Today's race plan*\n1. 🟥 *P0* — NBitBase deprecation errors block wheel test collection across 12 lanes in the latest red nightly. Trace the triggering import and warning policy, then fix the compatibility issue across the affected amd64 and arm64 dependency configurations. <https://github.com/NVIDIA/cuvs/actions/runs/53105732813/job/164448420971|Evidence>. *Finish line:* All 12 affected wheel lanes collect and pass their tests.\n2. 🟨 *P1* — KmeansSuperKMeans.FitAndPredict fails on H100 and GH200; the cause remains unknown. Inspect the full assertion output and reproduce CLUSTER_TEST on CUDA 13.4.3 amd64 H100 and CUDA 13.0.3 arm64 GH200. <https://github.com/NVIDIA/cuvs/actions/runs/53105732813/job/164448421115|Evidence>. *Finish line:* Explain the assertion failure and verify CLUSTER_TEST passes in both environments.\n\n<https://raw.githubusercontent.com/divyegala/cuvs/6d5a7f2792a6419b12c1a2c5b6eca801ae438bd4/nightly-reset-988169cc1d1648b77c78b95b128090097fc90bfc34aa0c91171eeb147be3f579.png|🪧 Green-streak reset meme> · previous streak unknown\n\n_Vector Pit Crew report ID: 2027-01-01_",
+  "watchlist_thread": "",
+  "report_id": "Vector Pit Crew report ID: 2027-01-01",
+  "meme": {
+    "schema_version": 1,
+    "branch": "main",
+    "cutoff_utc": "2027-01-01T16:00:00Z",
+    "incident_opened_at": "2026-12-16T06:41:06Z",
+    "inner_value": 0,
+    "previous_green_days": null,
+    "outer_value": "?",
+    "alt_text": "main: days without red nightly CI. Current streak: 0. Previous green streak: ? days (unknown).",
+    "image_url": "https://raw.githubusercontent.com/divyegala/cuvs/6d5a7f2792a6419b12c1a2c5b6eca801ae438bd4/nightly-reset-988169cc1d1648b77c78b95b128090097fc90bfc34aa0c91171eeb147be3f579.png"
+  },
+  "aero": null,
+  "release_report": null,
+  "aero_reports": [],
+  "slack_blocks": [
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "🏎️ *Vector Pit Crew — main — January 1 8 AM Pacific cutoff: red flag*\n\n🔴 *Nightly:* 0/1 green · 0 green days · 14 failed jobs · <https://github.com/NVIDIA/cuvs/actions/runs/53105732813|nightly evidence> · latest 2027-01-01: red · <https://github.com/NVIDIA/cuvs/actions/runs/53105732813|latest cycle>\n⏱️ *Lap times:* No clean full-pass sample completed in this window, so there's no speed verdict.\n*Prior 7d clean full passes*\n```\nCI       n  Min(h)  P50(h)  P75(h) Max(h)\nPR      21    0.70    1.07    1.18   2.26\n```\n\n🔧 *Pit stops*\n```\nPR commit cohort                     Retried / observed    Rate\nAll CI-observed PR commits                          0/0     N/A\nPR commits from first rerun onward                  0/0     N/A\n```\n_Second row includes each PR's first rerun commit._\n\n🏁 *Today's race plan*\n1. 🟥 *P0* — NBitBase deprecation errors block wheel test collection across 12 lanes in the latest red nightly. Trace the triggering import and warning policy, then fix the compatibility issue across the affected amd64 and arm64 dependency configurations. <https://github.com/NVIDIA/cuvs/actions/runs/53105732813/job/164448420971|Evidence>. *Finish line:* All 12 affected wheel lanes collect and pass their tests.\n2. 🟨 *P1* — KmeansSuperKMeans.FitAndPredict fails on H100 and GH200; the cause remains unknown. Inspect the full assertion output and reproduce CLUSTER_TEST on CUDA 13.4.3 amd64 H100 and CUDA 13.0.3 arm64 GH200. <https://github.com/NVIDIA/cuvs/actions/runs/53105732813/job/164448421115|Evidence>. *Finish line:* Explain the assertion failure and verify CLUSTER_TEST passes in both environments.\n\n<https://raw.githubusercontent.com/divyegala/cuvs/6d5a7f2792a6419b12c1a2c5b6eca801ae438bd4/nightly-reset-988169cc1d1648b77c78b95b128090097fc90bfc34aa0c91171eeb147be3f579.png|🪧 Green-streak reset meme> · previous streak unknown\n\n_Vector Pit Crew report ID: 2027-01-01_"
+      }
+    },
+    {
+      "type": "image",
+      "image_url": "https://raw.githubusercontent.com/divyegala/cuvs/6d5a7f2792a6419b12c1a2c5b6eca801ae438bd4/nightly-reset-988169cc1d1648b77c78b95b128090097fc90bfc34aa0c91171eeb147be3f579.png",
+      "alt_text": "main: days without red nightly CI. Current streak: 0. Previous green streak: ? days (unknown).",
+      "title": {
+        "type": "plain_text",
+        "text": "main — green streak reset"
+      }
+    }
+  ],
+  "slack_text": "🏎️ *Vector Pit Crew — main — January 1 8 AM Pacific cutoff: red flag*\nFull CI report in the message blocks.\nVector Pit Crew report ID: 2027-01-01"
+}
